@@ -20,8 +20,10 @@ This is a fork of the d2fn/guano repo which is under MIT license. We can use and
       -v,--verbose               enable debug output
 
 ## Code/Jar Build Instructions
-Follow below steps to release a new version when any of the above mentioned changes are made.
 1. Modify files as required.
-2. Update the version no. in `pom.xml`.
-3. From project root, execute: `mvn clean install -Dfindbugs.skip=true -DskipTests`
-  a. This will generate `guano-<version>.jar` binary in `target/` directory.
+2. Bump the letter in the `pom.xml` version, e.g. `0.2a` to `0.2b`. The SearchStax backup script only finds jars named `guano-X.Y.jar` and runs the highest name, so keep each part one character.
+3. Build with JDK 8 (the pom targets Java 1.6, which newer JDKs cannot build). From project root:
+  a. `docker run --rm -v "$PWD":/src -w /src maven:3.8.8-eclipse-temurin-8 mvn -B clean package -DskipTests`
+  b. This generates `guano-<version>.jar` in `target/`.
+
+Release steps (checksum, buckets, settings) are in the searchstax repo: `docs/quickstart/deployment-guide.md`, "How to Deploy GUANO".
